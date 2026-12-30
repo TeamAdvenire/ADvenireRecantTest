@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://corjtlbmgsuke"]
+
+[ext_resource type="Texture2D" uid="uid://bdbpt836bu0tv" path="res://assets/tiles/DungeonDeco/WallTorch.png" id="1_2a70s"]
+
+[resource]
+atlas = ExtResource("1_2a70s")
+region = Rect2(116, 0, 8, 14)

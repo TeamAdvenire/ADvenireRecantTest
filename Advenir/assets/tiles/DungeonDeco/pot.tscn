@@ -1,0 +1,81 @@
+[gd_scene load_steps=13 format=3 uid="uid://5xaq82yg5oy"]
+
+[ext_resource type="Texture2D" uid="uid://dulidia6hrgcw" path="res://assets/tiles/DungeonDeco/PotFull.png" id="1_pu0kg"]
+[ext_resource type="Script" uid="uid://cywvoibv8lf7j" path="res://assets/tiles/DungeonDeco/pot.gd" id="2_8sfm7"]
+[ext_resource type="PackedScene" uid="uid://sdue88joh1ye" path="res://assets/sprites/Enemies/enemie.tscn" id="3_k815d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k815d"]
+atlas = ExtResource("1_pu0kg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0s2d"]
+atlas = ExtResource("1_pu0kg")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h2ov"]
+atlas = ExtResource("1_pu0kg")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihn2t"]
+atlas = ExtResource("1_pu0kg")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1umw"]
+atlas = ExtResource("1_pu0kg")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lx12c"]
+atlas = ExtResource("1_pu0kg")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lm5b"]
+atlas = ExtResource("1_pu0kg")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ffm75"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k815d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0s2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h2ov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihn2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1umw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lx12c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3lm5b")
+}],
+"loop": false,
+"name": &"break",
+"speed": 20.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i0s2d"]
+radius = 16.0
+height = 38.0
+
+[node name="Pot" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_ffm75")
+animation = &"break"
+script = ExtResource("2_8sfm7")
+
+[node name="Enemie" parent="." instance=ExtResource("3_k815d")]
+attackAmmount = 0.0
+attackFrequency = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemie"]
+shape = SubResource("CapsuleShape2D_i0s2d")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
+[connection signal="enemieDefeated" from="Enemie" to="." method="_on_enemie_enemie_defeated"]

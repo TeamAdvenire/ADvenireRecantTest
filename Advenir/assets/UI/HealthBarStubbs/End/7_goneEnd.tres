@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://b21111w1ilvgk"]
+
+[ext_resource type="Texture2D" uid="uid://duq7plsvd3api" path="res://assets/UI/HP.png" id="1_bbsni"]
+
+[resource]
+atlas = ExtResource("1_bbsni")
+region = Rect2(92, 29, 12, 13)

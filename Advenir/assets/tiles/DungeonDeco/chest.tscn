@@ -1,0 +1,160 @@
+[gd_scene load_steps=24 format=3 uid="uid://dxvmp2rixdnjd"]
+
+[ext_resource type="Script" uid="uid://bn36wofd5iwx6" path="res://assets/tiles/DungeonDeco/chest.gd" id="1_yvh4u"]
+[ext_resource type="Texture2D" uid="uid://05rfbn1sdhtu" path="res://assets/tiles/DungeonDeco/Silver_Chest.png" id="2_df2je"]
+[ext_resource type="Texture2D" uid="uid://ddi8m35wnv15c" path="res://assets/tiles/DungeonDeco/Common_Chest (1) (1).png" id="2_f813v"]
+[ext_resource type="PackedScene" uid="uid://bvjsbe3w2jpvs" path="res://assets/UI/interactable.tscn" id="3_v5f1n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axnp1"]
+atlas = ExtResource("2_df2je")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpf37"]
+atlas = ExtResource("2_df2je")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60ng3"]
+atlas = ExtResource("2_df2je")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sx5h"]
+atlas = ExtResource("2_df2je")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2pge"]
+atlas = ExtResource("2_df2je")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0va1"]
+atlas = ExtResource("2_df2je")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_117s7"]
+atlas = ExtResource("2_df2je")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f37tb"]
+atlas = ExtResource("2_df2je")
+region = Rect2(0, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0pi8"]
+atlas = ExtResource("2_df2je")
+region = Rect2(0, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17053"]
+atlas = ExtResource("2_f813v")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avxc0"]
+atlas = ExtResource("2_f813v")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4v2q"]
+atlas = ExtResource("2_f813v")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnqhm"]
+atlas = ExtResource("2_f813v")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kiau1"]
+atlas = ExtResource("2_f813v")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwmy7"]
+atlas = ExtResource("2_f813v")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqktm"]
+atlas = ExtResource("2_f813v")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fv8t"]
+atlas = ExtResource("2_f813v")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxvdu"]
+atlas = ExtResource("2_f813v")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smdnt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axnp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpf37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60ng3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sx5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2pge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0va1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_117s7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f37tb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0pi8")
+}],
+"loop": false,
+"name": &"silverChestOpen",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17053")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avxc0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4v2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnqhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kiau1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwmy7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqktm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fv8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxvdu")
+}],
+"loop": false,
+"name": &"woodChestOpen",
+"speed": 9.0
+}]
+
+[node name="Chest" type="Node2D"]
+script = ExtResource("1_yvh4u")
+saveWhenOpened = null
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_smdnt")
+animation = &"woodChestOpen"
+
+[node name="Interactable" parent="." instance=ExtResource("3_v5f1n")]
+interactTitle = "Open"
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
+[connection signal="isInteractedWith" from="Interactable" to="." method="_on_interactable_is_interacted_with"]

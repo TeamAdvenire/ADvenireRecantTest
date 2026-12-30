@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://dq50rt3mplfj0"]
+
+[ext_resource type="Script" uid="uid://b85ucmvs5gx04" path="res://assets/magics/Elemental/fireball_scene.gd" id="1_gy68w"]
+[ext_resource type="Texture2D" uid="uid://pydiilvxwvub" path="res://assets/magics/Elemental/FireballImage.png" id="1_r7w3h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r7w3h"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qfl67"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_r7w3h")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qfl67"]
+radius = 17.0294
+
+[node name="Fireball" type="RigidBody2D"]
+collision_layer = 0
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_gy68w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_r7w3h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 15
+sprite_frames = SubResource("SpriteFrames_qfl67")
+frame_progress = 1.0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_qfl67")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

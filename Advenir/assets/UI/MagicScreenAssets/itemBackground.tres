@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://do5e8v3qvtxd8"]
+
+[ext_resource type="Texture2D" uid="uid://b4q0mjf4340bo" path="res://assets/UI/MagicScreenAssets/Magic_Full.png" id="1_bcdtt"]
+
+[resource]
+atlas = ExtResource("1_bcdtt")
+region = Rect2(1, 142, 20, 20)

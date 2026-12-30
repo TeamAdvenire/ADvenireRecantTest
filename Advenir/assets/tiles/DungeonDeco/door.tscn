@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://kyalyira36ms"]
+
+[ext_resource type="Script" uid="uid://b1353n44c8gch" path="res://assets/tiles/DungeonDeco/door.gd" id="1_suwrp"]
+[ext_resource type="Texture2D" uid="uid://c8iq0c0wuphdy" path="res://assets/tiles/DungeonDeco/CryptDoor.png" id="2_2hghp"]
+[ext_resource type="PackedScene" uid="uid://bvjsbe3w2jpvs" path="res://assets/UI/interactable.tscn" id="3_ql6f4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1f1e"]
+atlas = ExtResource("2_2hghp")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gau0q"]
+atlas = ExtResource("2_2hghp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wyeq"]
+atlas = ExtResource("2_2hghp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xkyf"]
+atlas = ExtResource("2_2hghp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyf1x"]
+atlas = ExtResource("2_2hghp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yj7gk"]
+atlas = ExtResource("2_2hghp")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d61s2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1f1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gau0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wyeq")
+}],
+"loop": false,
+"name": &"closeDoor",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xkyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyf1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yj7gk")
+}],
+"loop": false,
+"name": &"openDoor",
+"speed": 4.0
+}]
+
+[node name="Door" type="Node2D"]
+script = ExtResource("1_suwrp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_d61s2")
+animation = &"closeDoor"
+frame = 2
+frame_progress = 1.0
+
+[node name="Interactable" parent="." instance=ExtResource("3_ql6f4")]
+interactTitle = "Open"
+
+[connection signal="isInteractedWith" from="Interactable" to="." method="_on_interactable_is_interacted_with"]
